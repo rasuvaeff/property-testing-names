@@ -76,21 +76,21 @@ Gen::sample($displayNames, 3, 6);   // фиксированный seed → те 
 ```php
 use Rasuvaeff\PropertyTesting\ArbitraryInterface;
 use Rasuvaeff\PropertyTesting\Names\Names;
+use Rasuvaeff\PropertyTesting\Names\PersonName;
 use Rasuvaeff\PropertyTesting\Property;
 use Testo\Assert;
 
 #[Property(runs: 300)]
-public function displayNameFitsTheColumn(string $first, string $last): void
+public function displayNameFitsTheColumn(PersonName $person): void
 {
-    Assert::true(mb_strlen((new Profile($first, $last))->displayName()) <= 255);
+    Assert::true(mb_strlen((new Profile($person->first, $person->last))->displayName()) <= 255);
 }
 
 /** @return array<string, ArbitraryInterface> */
 public static function displayNameFitsTheColumnGenerators(): array
 {
     return [
-        'first' => Names::first(locale: 'ru'),
-        'last' => Names::last(locale: 'ru'),
+        'person' => Names::person('ru'),
     ];
 }
 ```
