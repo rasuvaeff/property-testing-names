@@ -101,14 +101,12 @@ make release-check
   explicit types, named arguments.
 - `examples/` is part of the public contract: keep scripts runnable and update
   `examples/README.md` when example usage changes.
-- **CI workflows are SHA-pinned.** Every `uses:` in `.github/workflows/*.yml`
-  references a 40-char commit SHA with a `# vN` trailing comment
-  (e.g. `actions/checkout@<sha> # v4`). Never revert to floating `@vN` tags.
-  Updates go through Dependabot, which bumps the SHA and preserves the comment.
-  Workflows also carry `permissions: { contents: read }` at workflow level and
-  `persist-credentials: false` on every `actions/checkout` step. Verify with
-  `zizmor --persona=auditor .github/` — must report no `unpinned-uses`,
-  `excessive-permissions`, or `artipacked` findings.
+- **CI steps live in [`rasuvaeff/ci`](https://github.com/rasuvaeff/ci).** The
+  workflows here keep the jobs, their names and the PHP matrix, and call
+  `rasuvaeff/ci/<action>@v1`. Fix a step there, not here. Job names are
+  required checks and `release.yml` looks them up: do not rename them. Any
+  other `uses:` must reference a 40-char commit SHA with a `# vN` comment.
+  Verify with `zizmor --persona=auditor .github/`.
 - **The mutation gate is `minMsi: 100` and it is honest** — no `ignore`, no
   `global-ignore`. Randomness must never be the only thing killing a mutant: a
   property that draws the interesting branch through `Gen::draw(Gen::bool())`
